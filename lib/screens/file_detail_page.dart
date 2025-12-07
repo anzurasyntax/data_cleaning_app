@@ -104,100 +104,75 @@ class _FileDetailPageState extends State<FileDetailPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(
+            fileDetail!.file.name,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.grey.shade800,
+            ),
+          ),
+          const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      fileDetail!.file.name,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.grey.shade800,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Icon(Icons.table_chart_outlined,
-                            size: 16, color: Colors.grey.shade600),
-                        const SizedBox(width: 6),
-                        Text(
-                          '${FileUtils.formatNumber(fileDetail!.result.rows)} rows',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey.shade700,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Icon(Icons.view_column_outlined,
-                            size: 16, color: Colors.grey.shade600),
-                        const SizedBox(width: 6),
-                        Text(
-                          '${fileDetail!.result.columns} columns',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey.shade700,
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (fileDetail!.result.totalDuplicateRows > 0) ...[
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.amber.shade50,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.amber.shade200),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.warning_amber_rounded,
-                              size: 16,
-                              color: Colors.amber.shade700,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '${fileDetail!.result.totalDuplicateRows} duplicate rows',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.amber.shade700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ],
+              Icon(Icons.table_chart_outlined,
+                  size: 16, color: Colors.grey.shade600),
+              const SizedBox(width: 6),
+              Text(
+                '${FileUtils.formatNumber(fileDetail!.result.rows)} rows',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade700,
                 ),
               ),
-              ElevatedButton.icon(
-                onPressed: () {},
-                icon: const Icon(Icons.download_rounded, size: 18),
-                label: const Text('Export CSV'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.grey.shade700,
-                  foregroundColor: Colors.white,
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+              const SizedBox(width: 16),
+              Icon(Icons.view_column_outlined,
+                  size: 16, color: Colors.grey.shade600),
+              const SizedBox(width: 6),
+              Text(
+                '${fileDetail!.result.columns} columns',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade700,
                 ),
               ),
             ],
           ),
+          if (fileDetail!.result.totalDuplicateRows > 0) ...[
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.amber.shade50,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.amber.shade200),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.warning_amber_rounded,
+                    size: 16,
+                    color: Colors.amber.shade700,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '${fileDetail!.result.totalDuplicateRows} duplicate rows',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.amber.shade700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -241,38 +216,46 @@ class _FileDetailPageState extends State<FileDetailPage> {
           ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Row(
+            child: Column(
               children: [
-                Expanded(
-                  child: StatCard(
-                    value: FileUtils.formatNumber(fileDetail!.result.rows),
-                    label: 'Total Rows',
-                    color: Colors.grey.shade700,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: StatCard(
+                        value: FileUtils.formatNumber(fileDetail!.result.rows),
+                        label: 'Total Rows',
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: StatCard(
+                        value: '${fileDetail!.result.columns}',
+                        label: 'Columns',
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: StatCard(
-                    value: '${fileDetail!.result.columns}',
-                    label: 'Columns',
-                    color: Colors.grey.shade700,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: StatCard(
-                    value: '${fileDetail!.result.totalDuplicateRows}',
-                    label: 'Duplicates',
-                    color: Colors.amber.shade700,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: StatCard(
-                    value: FileUtils.formatNumber(totalEmpty),
-                    label: 'Empty Cells',
-                    color: Colors.red.shade700,
-                  ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: StatCard(
+                        value: '${fileDetail!.result.totalDuplicateRows}',
+                        label: 'Duplicates',
+                        color: Colors.amber.shade700,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: StatCard(
+                        value: FileUtils.formatNumber(totalEmpty),
+                        label: 'Empty Cells',
+                        color: Colors.red.shade700,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -339,7 +322,11 @@ class _FileDetailPageState extends State<FileDetailPage> {
                         Colors.amber.shade700,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
                     Expanded(
                       child: _buildCleaningOption(
                         'Trim Whitespace',
@@ -512,9 +499,8 @@ class _FileDetailPageState extends State<FileDetailPage> {
                     final stats = fileDetail!.result.columnStats[col];
                     final dataType = stats?.dataType ?? 'unknown';
                     return DataColumn(
-                      label: Container(
-                        constraints:
-                        const BoxConstraints(minWidth: 140, maxWidth: 250),
+                      label: SizedBox(
+                        width: 180,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
@@ -600,16 +586,23 @@ class _FileDetailPageState extends State<FileDetailPage> {
                             value == null || value.toString().trim().isEmpty;
                         return DataCell(
                           Container(
-                            constraints: const BoxConstraints(
-                                minWidth: 140, maxWidth: 250),
+                            width: 180,
                             padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: isEmpty
+                                ? BoxDecoration(
+                              color: Colors.red.shade50,
+                              borderRadius: BorderRadius.circular(4),
+                            )
+                                : null,
                             child: isEmpty
-                                ? Text(
-                              '—',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontStyle: FontStyle.italic,
-                                color: Colors.grey.shade400,
+                                ? Center(
+                              child: Text(
+                                '—',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontStyle: FontStyle.italic,
+                                  color: Colors.red.shade400,
+                                ),
                               ),
                             )
                                 : Text(
